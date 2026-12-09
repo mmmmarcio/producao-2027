@@ -56,7 +56,7 @@ header{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content
 .nav:hover{background:var(--glass2)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .dow{font-size:13px;color:var(--mut);padding:0 6px 2px}
-.day{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));text-align:left;padding:10px 10px 9px;min-height:112px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
+.day{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));text-align:left;padding:10px 10px 9px;aspect-ratio:1;overflow:hidden;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
 .day:hover{border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04))}
 .day.empty{background:transparent;border-color:rgba(255,255,255,.05);cursor:default}
 .day .n{font-size:22px;font-weight:300;display:flex;justify-content:space-between;align-items:start;line-height:1.1;margin-bottom:auto}
@@ -108,7 +108,7 @@ textarea{min-height:84px;resize:vertical}
 .toast button{background:none;border:0;color:var(--t2);font-weight:500;min-height:32px}
 .hint{font-size:12px;color:var(--mut);margin-top:16px}
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cal{gap:4px}.day{min-height:56px;padding:6px;border-radius:10px}.day .it{display:none}.day .n{font-size:16px;flex-direction:column;gap:4px}.day .n small{padding:0 5px;margin:0}.dow{font-size:11px;padding:0 2px}.stats{width:100%}.stat{min-width:0;flex:1 1 40%;padding:8px 12px}.stat b{font-size:19px}.shell{border-radius:20px}aside{padding:16px}}
+@media(max-width:600px){.cal{gap:4px}.day{padding:5px;border-radius:10px}.day .it{display:none}.day .n{font-size:16px;flex-direction:column;gap:4px}.day .n small{padding:0 5px;margin:0}.dow{font-size:11px;padding:0 2px}.stats{width:100%}.stat{min-width:0;flex:1 1 40%;padding:8px 12px}.stat b{font-size:19px}.shell{border-radius:20px}aside{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
