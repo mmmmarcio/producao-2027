@@ -13,7 +13,7 @@
    PICTURE: a grade do mês em blocos quadrados de vidro, com traços suaves por categoria.
    COLOUR and TYPE: fundo #101820/#354B60/#7394AC/#B8D0DE, textos areia #F0EBE1, seleção verde cerrado #3B4A3A, contadores terracota #B4552D; Helvetica Neue 400/500/600 (Inter onde ela não existe).
    LAYOUT: título e números no topo, painel de vidro com a grade à esquerda e o dia à direita; empilha no celular. */
-:root{color-scheme:dark;--c0:#101820;--c1:#354B60;--c2:#7394AC;--c3:#B8D0DE;--c4:#F0F5F7;--bg:var(--c0);--terra:#B4552D;--verde:#3B4A3A;--sel:var(--verde);--areia:#F0EBE1;--ink:var(--areia);--mut:rgba(240,235,225,.62);--line:rgba(240,245,247,.16);--line2:rgba(240,245,247,.3);--glass:rgba(16,24,32,.32);--glass2:rgba(240,245,247,.1);--red:#e8a3a3}
+:root{color-scheme:dark;--c0:#101820;--c1:#354B60;--c2:#7394AC;--c3:#B8D0DE;--c4:#F0F5F7;--bg:var(--c0);--terra:#B4552D;--verde:#3B4A3A;--sel:var(--verde);--areia:#F0EBE1;--mostarda:#C4A33A;--ink:var(--areia);--mut:rgba(240,235,225,.62);--line:rgba(240,245,247,.16);--line2:rgba(240,245,247,.3);--glass:rgba(16,24,32,.32);--glass2:rgba(240,245,247,.1);--red:#e8a3a3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -57,11 +57,13 @@ header{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content
 .day.we{background:rgba(240,245,247,.025);border-color:rgba(240,245,247,.07)}.day.we .n{color:rgba(240,235,225,.4)}.day.we .it{opacity:.6}
 .day.l2{border-color:rgba(184,208,222,.32)}
 .day.l3{border-color:rgba(184,208,222,.5);background:linear-gradient(180deg,rgba(115,148,172,.3),rgba(240,245,247,.03))}
-.day.sel,.day.we.sel{background:linear-gradient(160deg,#566b54 0,var(--sel) 55%,#2a3529);border-color:rgba(240,235,225,.5);color:var(--ink);box-shadow:0 12px 36px -12px rgba(59,74,58,.9)}.day.sel .n{color:var(--ink)}
+.day.hol,.day.we.hol{border-color:rgba(196,163,58,.8);background:linear-gradient(180deg,rgba(196,163,58,.26),rgba(196,163,58,.07))}.day.hol.fac{border-style:dashed;background:linear-gradient(180deg,rgba(196,163,58,.16),rgba(196,163,58,.04))}.day.hol .n>span,.day.we.hol .n>span{color:var(--mostarda)}.day.hol .n{margin-bottom:0}.day .hn{font-size:10.5px;font-weight:500;line-height:1.25;color:var(--mostarda);margin:3px 0 auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.day.sel .hn,.day.sel.hol .n>span{color:var(--areia)}
+.day.sel,.day.we.sel,.day.hol.sel{background:linear-gradient(160deg,#566b54 0,var(--sel) 55%,#2a3529);border-color:rgba(240,235,225,.5);color:var(--ink);box-shadow:0 12px 36px -12px rgba(59,74,58,.9)}.day.sel .n{color:var(--ink)}
 .day.sel .n small{color:var(--areia);border-color:rgba(240,235,225,.35)}
 .day.sel .it{color:var(--ink);border-left-color:var(--ink);opacity:1}
 .day.today:not(.sel){border:1px dashed var(--c3);background:linear-gradient(180deg,rgba(115,148,172,.28),rgba(115,148,172,.06))}
 .legend{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--mut);margin:16px 4px 0;flex-wrap:wrap}
+.htag{display:inline-block;margin:8px 0 0;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:500;color:var(--c0);background:var(--mostarda)}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:4px;vertical-align:-1px;margin-right:6px;border:1px solid var(--line2)}
 aside{border-radius:22px;padding:22px;background:rgba(16,24,32,.5)}
 @media(min-width:961px){aside{position:sticky;top:20px}}
@@ -99,7 +101,7 @@ textarea{min-height:84px;resize:vertical}
 .toast button{background:none;border:0;color:var(--ink);font-weight:500;min-height:32px}
 .hint{font-size:12px;color:var(--mut);margin-top:16px}
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cal{gap:4px}.day{min-height:56px;padding:5px;border-radius:10px}.day .it{display:none}.day .n{font-size:16px;flex-direction:column;gap:4px}.day .n small{padding:0 5px;margin:0}.dow{font-size:11px;padding:0 2px}.stats{width:100%}.stat{min-width:0;flex:1 1 40%;padding:8px 14px;border-radius:16px}.stat b{font-size:19px}.shell{border-radius:20px}aside{padding:16px}}
+@media(max-width:600px){.day .hn{display:none}.day.hol .n{margin-bottom:auto}.cal{gap:4px}.day{min-height:56px;padding:5px;border-radius:10px}.day .it{display:none}.day .n{font-size:16px;flex-direction:column;gap:4px}.day .n small{padding:0 5px;margin:0}.dow{font-size:11px;padding:0 2px}.stats{width:100%}.stat{min-width:0;flex:1 1 40%;padding:8px 14px;border-radius:16px}.stat b{font-size:19px}.shell{border-radius:20px}aside{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -123,10 +125,11 @@ textarea{min-height:84px;resize:vertical}
       <button class="nav" id="next" aria-label="Próximo mês">›</button>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><span><i style="background:rgba(240,245,247,.08)"></i>1–2 itens</span><span><i style="border-color:rgba(184,208,222,.5)"></i>3–4</span><span><i style="background:rgba(115,148,172,.45);border-color:rgba(184,208,222,.6)"></i>5 ou mais</span><button class="btn ghost" id="csv" style="margin-left:auto;min-height:36px;font-size:13px">Copiar mês (CSV)</button></div>
+    <div class="legend"><span><i style="background:rgba(240,245,247,.08)"></i>1–2 itens</span><span><i style="border-color:rgba(184,208,222,.5)"></i>3–4</span><span><i style="background:rgba(115,148,172,.45);border-color:rgba(184,208,222,.6)"></i>5 ou mais</span><span><i style="background:rgba(196,163,58,.3);border-color:#C4A33A"></i>Feriado</span><span><i style="background:rgba(196,163,58,.18);border:1px dashed #C4A33A"></i>Ponto facultativo</span><button class="btn ghost" id="csv" style="margin-left:auto;min-height:36px;font-size:13px">Copiar mês (CSV)</button></div>
   </section>
   <aside id="panel" class="glass" aria-live="polite">
     <h2 id="dtitle">Escolha um dia</h2>
+    <div class="htag" id="dhol" hidden></div>
     <div class="sub" id="dsub">Clique em qualquer dia do calendário para registrar o que você produziu.</div>
     <ul class="items" id="items"></ul>
     <form id="form" hidden>
@@ -153,7 +156,32 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const key=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
-const PAL=['#B8D0DE','#E3C7A6','#D9A7AE','#A9CBB7','#C3B6DC','#8FB3CC','#E8D9A0'];
+const PAL=['#B8D0DE','#E3C7A6','#D9A7AE','#A9CBB7','#C3B6DC','#8FB3CC','#D8C2D0'];
+const FAC='Ponto facultativo';
+// Feriados e pontos facultativos de São Luís – MA em 2027 (Lei 662/1949, Lei 9.093/1995, leis estaduais e Lei Municipal 3.432/1996)
+const HOL={
+'2027-01-01':['Confraternização Universal','Feriado nacional'],
+'2027-02-08':['Carnaval',FAC],
+'2027-02-09':['Carnaval',FAC],
+'2027-02-10':['Quarta-feira de Cinzas (até 14h)',FAC],
+'2027-03-26':['Paixão de Cristo','Feriado religioso'],
+'2027-04-21':['Tiradentes','Feriado nacional'],
+'2027-05-01':['Dia do Trabalho','Feriado nacional'],
+'2027-05-27':['Corpus Christi','Feriado estadual'],
+'2027-06-29':['Dia de São Pedro','Feriado municipal'],
+'2027-06-30':['Dia de São Marçal',FAC],
+'2027-07-28':['Adesão do Maranhão à Independência','Feriado estadual'],
+'2027-09-07':['Independência do Brasil','Feriado nacional'],
+'2027-09-08':['Aniversário de São Luís','Feriado municipal'],
+'2027-10-12':['Nossa Senhora Aparecida','Feriado nacional'],
+'2027-11-02':['Finados','Feriado nacional'],
+'2027-11-15':['Proclamação da República','Feriado nacional'],
+'2027-11-20':['Zumbi e Consciência Negra','Feriado nacional'],
+'2027-12-08':['Nossa Senhora da Conceição','Feriado municipal'],
+'2027-12-24':['Véspera de Natal (após 14h)',FAC],
+'2027-12-25':['Natal','Feriado nacional'],
+'2027-12-31':['Véspera de Ano-Novo (após 14h)',FAC]
+};
 const col=c=>{if(!c)return PAL[0];let h=0;for(const ch of c.toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 const now=new Date();
 let cur=now.getFullYear()===Y?now.getMonth():0, sel=null, editId=null, days={}, store=null, loaded=false, undoFn=null, tt=null;
@@ -196,8 +224,8 @@ function renderCal(){
   for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
   for(let d=1;d<=n;d++){
     const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7;
-    const lv=c>=5?'l3':c>=3?'l2':c>=1?'l1':'';
-    h+=`<button class="day ${lv} ${wd>=5?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,6).map(i=>`<span class="it${i.ok?' ok':''}" style="--c:${col(i.c)}">${esc(i.t)}</span>`).join('')+(c>6?`<span class="it more">+${c-6} mais</span>`:''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
+    const lv=c>=5?'l3':c>=3?'l2':c>=1?'l1':'',hd=HOL[k];
+    h+=`<button class="day ${lv} ${wd>=5?'we':''} ${hd?'hol'+(hd[1]===FAC?' fac':''):''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}${hd?', '+hd[1]+': '+hd[0]:''}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${hd?`<span class="hn">${hd[0]}</span>`:''}${o?o.items.slice(0,6).map(i=>`<span class="it${i.ok?' ok':''}" style="--c:${col(i.c)}">${esc(i.t)}</span>`).join('')+(c>6?`<span class="it more">+${c-6} mais</span>`:''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
   }
   const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
   $('#cal').innerHTML=h;
@@ -208,6 +236,7 @@ function renderPanel(){
   if(!sel){f.hidden=true;$('#items').innerHTML='';return}
   const dt=parse(sel),o=days[sel];
   $('#dtitle').textContent=`${DOWL[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()].toLowerCase()}`;
+  const hd=HOL[sel];$('#dhol').hidden=!hd;if(hd)$('#dhol').textContent=`${hd[1]} · ${hd[0]}`;
   const its=o?o.items:[];
   $('#dsub').textContent=its.length?`${its.length} ${its.length>1?'itens':'item'} · ${its.filter(i=>i.ok).length} concluído(s)`:'Nada registrado ainda neste dia.';
   $('#items').innerHTML=its.length?its.map(i=>`<li class="${i.ok?'done':''}" data-id="${esc(i.id)}"><input type="checkbox" ${i.ok?'checked':''} aria-label="Concluído"><div><div class="tt" tabindex="0">${esc(i.t)}</div><div class="meta">${i.c?`<span class="chip" style="--c:${col(i.c)}">${esc(i.c)}</span>`:''}</div></div><button class="x" aria-label="Remover">×</button></li>`).join(''):'';
