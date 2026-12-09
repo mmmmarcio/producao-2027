@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produção 2027</title>
+<meta name="claude:search" content="Calendário mensal interativo de 2027 para registrar a produção diária de trabalho. Clique em um dia para adicionar tarefas, categoria e status, e veja totais do mês e do ano. Visual de agenda de mesa com grade mensal e um painel lateral do dia; funciona como diário de produtividade, log de trabalho ou planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, de trabalho, precisa como um livro-razão.
+   IDEA: a agenda de mesa anual — uma folha por mês, com o dia aberto ao lado.
+   PICTURE: a própria grade do mês, cada dia tingido pela quantidade produzida.
+   COLOUR and TYPE: branco, tinta #14161a, teal profundo #0b5d63; Libre Caslon nos títulos, Inter no texto.
+   LAYOUT: título e números do mês no topo, grade grande à esquerda, folha do dia à direita; empilha no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#5d646b,#93a3a5);--rule:light-dark(#dfe3e6,#243236);--soft:light-dark(#f4f7f7,#132024);--t:light-dark(#0b5d63,#5fc3c9);--on:light-dark(#fff,#0d1416);--red:light-dark(#a33a2a,#ef8f7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+h2{font-size:26px;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px)}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px}
+.stat b{display:block;font:400 28px/1 "Libre Caslon Text",serif;color:var(--t)}
+.stat span{font-size:13px;color:var(--mut)}
+#status{font-size:13px;color:var(--mut);margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.months{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.months button{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;padding:6px 10px;min-height:40px;font-size:14px;position:relative}
+.months button.on{background:var(--t);color:var(--on);border-color:var(--t)}
+.months button i{display:block;height:3px;border-radius:2px;background:var(--t);margin-top:3px;opacity:.6}
+.months button.on i{background:var(--on)}
+.search{flex:1 1 220px;max-width:320px;border:1px solid var(--rule);border-radius:6px;padding:9px 12px;font-size:16px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mhead h2{flex:1}
+.nav{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:none;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.dow{font-size:12px;color:var(--mut);padding:6px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--soft)}
+.day{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg);text-align:left;padding:6px 8px;min-height:104px;display:flex;flex-direction:column;gap:3px;transition:background .15s}
+.day.empty{background:var(--soft);cursor:default}
+.day .n{font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.day .n small{font-weight:500;font-size:12px;color:var(--t)}
+.day .it{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.day.we .n{color:var(--mut)}
+.day.l1{background:color-mix(in srgb,var(--t) 9%,var(--bg))}
+.day.l2{background:color-mix(in srgb,var(--t) 18%,var(--bg))}
+.day.l3{background:color-mix(in srgb,var(--t) 30%,var(--bg))}
+.day.sel{box-shadow:inset 0 0 0 2px var(--t)}
+.day.today .n span{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 5px}
+.legend{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--rule);vertical-align:-2px;margin-right:4px}
+aside{border:1px solid var(--rule);border-radius:10px;padding:18px;background:var(--bg)}
+@media(min-width:901px){aside{position:sticky;top:16px}}
+aside .sub{color:var(--mut);font-size:14px;margin:2px 0 14px}
+.items{list-style:none;margin:0 0 14px;padding:0}
+.items li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.items li:first-child{border-top:1px solid var(--rule)}
+.items input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--t)}
+.items .tt{cursor:pointer;overflow-wrap:anywhere}
+.items .done .tt{text-decoration:line-through;color:var(--mut)}
+.items .meta{font-size:12px;color:var(--mut)}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--rule);border-radius:99px;padding:0 8px;margin-right:6px;color:var(--ink)}
+.x{border:0;background:none;color:var(--mut);width:36px;height:36px;border-radius:6px;font-size:18px}
+.x:hover{color:var(--red);background:var(--soft)}
+.emptymsg{color:var(--mut);font-size:14px;padding:14px;background:var(--soft);border-radius:8px;margin-bottom:14px}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+form .full{grid-column:1/-1}
+label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+input[type=text],input[type=number],select,textarea{border:1px solid var(--rule);border-radius:6px;padding:9px 10px;font-size:16px;background:var(--bg);width:100%}
+textarea{min-height:76px;resize:vertical}
+.btn{min-height:44px;border-radius:6px;border:1px solid var(--t);background:var(--t);color:var(--on);font-weight:600;padding:0 16px}
+.btn.ghost{background:none;color:var(--t)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1}
+#results{margin:0 0 18px;border:1px solid var(--rule);border-radius:10px;padding:6px 16px}
+#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 0;min-height:44px}
+#results button:last-child{border-bottom:0}
+#results small{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:5}
+.toast button{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:600;min-height:32px}
+.hint{font-size:12px;color:var(--mut);margin-top:12px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day{min-height:58px;padding:4px 5px}.day .it{display:none}.dow{padding:4px;font-size:11px}.day .n{flex-direction:column;align-items:flex-start}.stat b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Produção 2027</h1><div id="status">Carregando seus registros…</div></div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="bar">
+  <div class="months" id="months" role="tablist" aria-label="Meses"></div>
+  <input class="search" id="q" type="search" placeholder="Buscar no ano…" aria-label="Buscar produções no ano">
+</div>
+<div id="results" hidden></div>
+<div class="grid">
+  <section>
+    <div class="mhead">
+      <button class="nav" id="prev" aria-label="Mês anterior">‹</button>
+      <h2 id="mtitle"></h2>
+      <button class="nav" id="next" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,var(--t) 9%,var(--bg))"></i>1–2 itens</span><span><i style="background:color-mix(in srgb,var(--t) 18%,var(--bg))"></i>3–4</span><span><i style="background:color-mix(in srgb,var(--t) 30%,var(--bg))"></i>5 ou mais</span><button class="btn ghost" id="csv" style="margin-left:auto;min-height:36px">Copiar mês (CSV)</button></div>
+  </section>
+  <aside id="panel" aria-live="polite">
+    <h2 id="dtitle">Escolha um dia</h2>
+    <div class="sub" id="dsub">Clique em qualquer dia do calendário para registrar o que você produziu.</div>
+    <ul class="items" id="items"></ul>
+    <form id="form" hidden>
+      <label class="full">O que você produziu<input type="text" id="ft" required maxlength="200" placeholder="Ex.: Relatório de vendas"></label>
+      <label class="full">Categoria<input type="text" id="fc" list="cats" maxlength="40" placeholder="Ex.: Projeto"></label>
+      <datalist id="cats"></datalist>
+      <div class="row full"><button class="btn" id="fsub" type="submit">Adicionar</button><button class="btn ghost" id="fcancel" type="button" hidden>Cancelar</button></div>
+      <label class="full" style="margin-top:8px">Anotações do dia<textarea id="note" maxlength="2000" placeholder="Observações, reuniões, pendências…"></textarea></label>
+    </form>
+    <div class="hint">Dica: clique no texto de um item para editá-lo. Use ← → para trocar de mês.</div>
+  </aside>
+</div>
+</div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Desfazer</button></div>
+<script>
+{
+const Y=2027;
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOWL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
+const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const now=new Date();
+let cur=now.getFullYear()===Y?now.getMonth():0, sel=null, editId=null, days={}, store=null, loaded=false, undoFn=null, tt=null;
+const inflight=new Set(), dirty=new Set();
+
+const norm=d=>({date:String(d?.date||''),note:String(d?.note||''),items:Array.isArray(d?.items)?d.items.map(i=>({id:String(i.id||''),t:String(i.t||''),c:String(i.c||''),ok:!!i.ok})):[]});
+const day=k=>days[k]||(days[k]={date:k,note:'',items:[]});
+const setStatus=s=>{$('#status').textContent=s};
+
+function save(k){
+  if(!store||!loaded)return;
+  if(inflight.has(k)){dirty.add(k);return}
+  inflight.add(k);setStatus('Salvando…');
+  const d=days[k],empty=!d||(!d.items.length&&!d.note.trim());
+  if(empty)delete days[k];
+  Promise.resolve().then(()=>empty?store.del(k):store.put(k,JSON.parse(JSON.stringify(d))))
+    .then(()=>{},()=>setStatus('Erro ao salvar — verifique a conexão'))
+    .finally(()=>{inflight.delete(k);if(dirty.delete(k))save(k);else if(!inflight.size&&!/Erro/.test($('#status').textContent))setStatus(store.label)});
+}
+
+function monthItems(m){const out=[];for(const k in days){if(+k.slice(5,7)===m+1)for(const i of days[k].items)out.push([k,i])}return out.sort((a,b)=>a[0]<b[0]?-1:1)}
+
+function renderStats(){
+  const its=monthItems(cur),dset=new Set(its.map(x=>x[0]));
+  let yi=0;for(const k in days)yi+=days[k].items.length;
+  const ok=its.filter(x=>x[1].ok).length;
+  $('#stats').innerHTML=[[its.length,'itens em '+MES[cur].toLowerCase()],[dset.size,'dias produtivos'],[its.length?Math.round(ok/its.length*100)+'%':'—','concluídos'],[yi,'itens no ano']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+function renderMonths(){
+  const counts=MES.map((_,m)=>monthItems(m).length),mx=Math.max(1,...counts);
+  $('#months').innerHTML=MES.map((n,m)=>`<button role="tab" aria-selected="${m===cur}" class="${m===cur?'on':''}" data-m="${m}">${n.slice(0,3)}<i style="width:${counts[m]?Math.max(12,counts[m]/mx*100):0}%"></i></button>`).join('');
+}
+
+function renderCal(){
+  $('#mtitle').textContent=MES[cur]+' de '+Y;
+  const first=new Date(Y,cur,1).getDay(),n=new Date(Y,cur+1,0).getDate();
+  const tk=now.getFullYear()===Y?key(now.getMonth(),now.getDate()):'';
+  let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+  for(let d=1;d<=n;d++){
+    const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7;
+    const lv=c>=5?'l3':c>=3?'l2':c>=1?'l1':'';
+    h+=`<button class="day ${lv} ${wd%6===0?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,3).map(i=>`<span class="it">${i.ok?'✓ ':''}${esc(i.t)}</span>`).join(''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
+  }
+  const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
+  $('#cal').innerHTML=h;
+}
+
+function renderPanel(){
+  const f=$('#form');
+  if(!sel){f.hidden=true;$('#items').innerHTML='';return}
+  const dt=parse(sel),o=days[sel];
+  $('#dtitle').textContent=`${DOWL[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()].toLowerCase()}`;
+  const its=o?o.items:[];
+  $('#dsub').textContent=its.length?`${its.length} ${its.length>1?'itens':'item'} · ${its.filter(i=>i.ok).length} concluído(s)`:'Nada registrado ainda neste dia.';
+  $('#items').innerHTML=its.length?its.map(i=>`<li class="${i.ok?'done':''}" data-id="${esc(i.id)}"><input type="checkbox" ${i.ok?'checked':''} aria-label="Concluído"><div><div class="tt" tabindex="0">${esc(i.t)}</div><div class="meta">${i.c?`<span class="chip">${esc(i.c)}</span>`:''}</div></div><button class="x" aria-label="Remover">×</button></li>`).join(''):'';
+  f.hidden=false;
+  for(const el of f.querySelectorAll('input,textarea,button'))el.disabled=!loaded;
+  if(document.activeElement!==$('#note'))$('#note').value=o?o.note:'';
+  const cats=new Set();for(const k in days)for(const i of days[k].items)if(i.c)cats.add(i.c);
+  $('#cats').innerHTML=[...cats].map(c=>`<option value="${esc(c)}">`).join('');
+}
+
+function renderSearch(){
+  const q=$('#q').value.trim().toLowerCase(),r=$('#results');
+  if(!q){r.hidden=true;return}
+  const hits=[];for(const k of Object.keys(days).sort())for(const i of days[k].items)if((i.t+' '+i.c).toLowerCase().includes(q))hits.push([k,i]);
+  for(const k of Object.keys(days).sort())if(days[k].note.toLowerCase().includes(q))hits.push([k,{t:'Anotação: '+days[k].note.slice(0,80),c:''}]);
+  r.hidden=false;
+  r.innerHTML=hits.length?hits.slice(0,60).map(([k,i])=>{const d=parse(k);return`<button data-k="${k}">${esc(i.t)} <small>· ${d.getDate()} ${MES[d.getMonth()].slice(0,3).toLowerCase()}${i.c?' · '+esc(i.c):''}</small></button>`}).join(''):'<p style="color:var(--mut)">Nada encontrado.</p>';
+}
+
+function render(){renderStats();renderMonths();renderCal();renderPanel();renderSearch()}
+function go(m){cur=(m+12)%12;render()}
+function pick(k){sel=k;cur=+k.slice(5,7)-1;cancelEdit();render();if(innerWidth<=900)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function cancelEdit(){editId=null;$('#ft').value='';$('#fc').value='';$('#fsub').textContent='Adicionar';$('#fcancel').hidden=true}
+function toast(msg,fn){undoFn=fn;$('#tmsg').textContent=msg;$('#undo').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
+
+$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)go(+b.dataset.m)});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#cal').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
+$('#results').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
+$('#q').addEventListener('input',renderSearch);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();if(!sel||!loaded)return;
+  const t=$('#ft').value.trim();if(!t)return;
+  const c=$('#fc').value.trim(),d=day(sel);
+  if(editId){const i=d.items.find(x=>x.id===editId);if(i)Object.assign(i,{t,c})}
+  else d.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c,ok:false});
+  const k=sel;cancelEdit();save(k);render();$('#ft').focus();
+});
+$('#fcancel').onclick=cancelEdit;
+$('#items').addEventListener('click',e=>{
+  const li=e.target.closest('li');if(!li||!loaded)return;
+  const d=day(sel),idx=d.items.findIndex(x=>x.id===li.dataset.id);if(idx<0)return;const k=sel;
+  if(e.target.matches('input[type=checkbox]')){d.items[idx].ok=e.target.checked;save(k);render()}
+  else if(e.target.closest('.x')){const [it]=d.items.splice(idx,1);save(k);render();toast('Item removido',()=>{day(k).items.splice(idx,0,it);save(k);render()})}
+  else if(e.target.closest('.tt')){const i=d.items[idx];editId=i.id;$('#ft').value=i.t;$('#fc').value=i.c;$('#fsub').textContent='Salvar alteração';$('#fcancel').hidden=false;$('#ft').focus()}
+});
+$('#items').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.tt'))e.target.click()});
+let nt=null;
+$('#note').addEventListener('input',()=>{if(!sel||!loaded)return;const k=sel;day(k).note=$('#note').value;clearTimeout(nt);nt=setTimeout(()=>{save(k);renderCal()},700)});
+$('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
+$('#csv').onclick=async()=>{
+  const rows=[['data','categoria','produção','concluído']];
+  for(const[k,i]of monthItems(cur))rows.push([k.split('-').reverse().join('/'),i.c,i.t,i.ok?'sim':'não']);
+  const txt=rows.map(r=>r.map(v=>/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(';')).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('CSV de '+MES[cur]+' copiado — cole no Excel ou Planilhas',null)}catch(_){toast('Não foi possível copiar neste navegador',null)}
+};
+
+function useLocal(why){
+  try{const raw=localStorage.getItem('producao2027');if(raw){const o=JSON.parse(raw);for(const k in o)days[k]=norm(o[k])}}catch(_){}
+  store={label:'Salvo apenas neste navegador'+(why?' ('+why+')':''),put:()=>{localStorage.setItem('producao2027',JSON.stringify(days))},del:()=>{localStorage.setItem('producao2027',JSON.stringify(days))}};
+  loaded=true;setStatus(store.label);render();
+}
+
+async function init(){
+  render();
+  if(!window.claude||typeof window.claude.use!=='function'){useLocal('modo offline');return}
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){useLocal('entre na sua conta Claude para sincronizar');return}
+    const uid=await user.id(),col=db.collection('data/users/'+uid);
+    store={label:'Sincronizado na sua conta — acesse de qualquer dispositivo',put:(k,d)=>col.doc(k).set(d),del:k=>col.doc(k).delete()};
+    const timer=setTimeout(()=>{if(!loaded)setStatus('Ainda carregando… verifique a conexão')},10000);
+    col.onSnapshot(s=>{
+      if(s.metadata&&s.metadata.fromCache&&!s.docs.length&&!loaded)return;
+      clearTimeout(timer);
+      const next={};for(const d of s.docs){const v=norm(d.data());if(v.date)next[v.date]=v}
+      for(const k of inflight)if(days[k])next[k]=days[k];
+      for(const k of dirty)if(days[k])next[k]=days[k];
+      days=next;
+      if(!loaded){loaded=true;setStatus(store.label)}
+      render();
+    },()=>{clearTimeout(timer);setStatus('Erro ao carregar seus dados — recarregue a página')});
+  }catch(_){useLocal('sincronização indisponível')}
+}
+init();
+}
+</script>
+</body>
+</html>
