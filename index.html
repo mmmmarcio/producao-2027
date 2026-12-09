@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produção 2027</title>
-<meta name="claude:search" content="Calendário mensal interativo de 2027 para registrar a produção diária de trabalho. Clique em um dia para adicionar tarefas, categoria e status, e veja totais do mês e do ano. Visual de vidro fosco em tons de azul-noite, com transparências, linhas finas e um clarão de luz ao fundo, em Helvetica Neue; funciona como diário de produtividade, log de trabalho ou planner.">
+<meta name="claude:search" content="Calendário mensal interativo de 2027 para registrar a produção diária de trabalho. Clique em um dia para adicionar tarefas, categoria e status, e veja totais do mês e do ano. Visual de vidro fosco em tons de azul-noite sobre fundo sólido, com transparências e linhas finas, em Helvetica Neue; funciona como diário de produtividade, log de trabalho ou planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: minimalista, silenciosa, fria; quase só linhas finas e luz.
-   IDEA: um painel de vidro fosco flutuando sobre um céu azul-noite com um clarão de luz.
+   IDEA: um painel de vidro fosco flutuando sobre um fundo azul-noite sólido.
    PICTURE: a grade do mês em blocos quadrados de vidro, com traços suaves por categoria.
    COLOUR and TYPE: fundo #101820/#354B60/#7394AC/#B8D0DE, textos areia #F0EBE1, seleção terracota #B4552D; Helvetica Neue 400/500/600 (Inter onde ela não existe).
    LAYOUT: título e números no topo, painel de vidro com a grade à esquerda e o dia à direita; empilha no celular. */
@@ -18,13 +18,6 @@
 [hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.5 "Helvetica Neue",Inter,Helvetica,Arial,sans-serif;overflow-x:clip;background:var(--bg);-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:linear-gradient(115deg,#4f7090 0%,var(--c1) 30%,#1c2a38 62%,var(--c0) 100%)}
-.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 32s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:70vw;height:80vh;left:-34vw;top:20vh;background:radial-gradient(closest-side,var(--c4) 0,var(--c3) 30%,rgba(115,148,172,.7) 60%,transparent);opacity:.75}
-.bg i:nth-child(2){width:50vw;height:50vh;left:-10vw;top:-12vh;background:radial-gradient(closest-side,rgba(184,208,222,.55),transparent);opacity:.6;animation-duration:40s}
-.bg i:nth-child(3){width:60vw;height:50vh;right:-20vw;bottom:-20vh;background:radial-gradient(closest-side,rgba(53,75,96,.9),transparent);animation-duration:44s}
-.bg i:nth-child(4){width:40vw;height:40vh;right:0;top:-10vh;background:radial-gradient(closest-side,rgba(16,24,32,.9),transparent)}
-@keyframes drift{to{translate:5vw 4vh}}
 .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(4vw,14px)}
 h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:0;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
 h2{font-size:24px;line-height:1.15;margin:0;font-weight:500;letter-spacing:-.015em}
@@ -113,7 +106,6 @@ textarea{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
 <header>
   <div><h1>Produção 2027</h1><div id="status">Carregando seus registros…</div></div>
@@ -156,7 +148,7 @@ textarea{min-height:84px;resize:vertical}
 {
 const Y=2027;
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DOW=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const DOWL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,14 +192,14 @@ function renderMonths(){
 
 function renderCal(){
   $('#mtitle').textContent=MES[cur]+' de '+Y;
-  const first=new Date(Y,cur,1).getDay(),n=new Date(Y,cur+1,0).getDate();
+  const first=(new Date(Y,cur,1).getDay()+6)%7,n=new Date(Y,cur+1,0).getDate();
   const tk=now.getFullYear()===Y?key(now.getMonth(),now.getDate()):'';
   let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
   for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
   for(let d=1;d<=n;d++){
     const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7;
     const lv=c>=5?'l3':c>=3?'l2':c>=1?'l1':'';
-    h+=`<button class="day ${lv} ${wd%6===0?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,3).map(i=>`<span class="it${i.ok?' ok':''}" style="--c:${col(i.c)}">${esc(i.t)}</span>`).join(''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
+    h+=`<button class="day ${lv} ${wd>=5?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,3).map(i=>`<span class="it${i.ok?' ok':''}" style="--c:${col(i.c)}">${esc(i.t)}</span>`).join(''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
   }
   const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
   $('#cal').innerHTML=h;
