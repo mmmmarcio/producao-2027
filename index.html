@@ -37,8 +37,6 @@ header{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content
 .months button{flex:none;border:1px solid var(--line);background:rgba(240,245,247,.04);border-radius:99px;padding:6px 14px;min-height:38px;font-size:13px;color:var(--mut);position:relative;transition:.2s}
 .months button:hover{border-color:var(--line2);color:var(--ink)}
 .months button.on{background:var(--sel);border-color:var(--sel);color:var(--ink);font-weight:500;box-shadow:0 6px 22px -8px rgba(59,74,58,.9)}
-.months button i{position:absolute;left:50%;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--c3);translate:-50% 0}
-.months button.on i{background:var(--ink)}
 .search{flex:1 1 220px;max-width:300px;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-size:16px;background:rgba(240,245,247,.05);outline:0}
 .search:focus{border-color:var(--line2)}
 .search::placeholder,input::placeholder,textarea::placeholder{color:rgba(240,235,225,.45)}
@@ -186,8 +184,8 @@ function renderStats(){
 }
 
 function renderMonths(){
-  const counts=MES.map((_,m)=>monthItems(m).length),mx=Math.max(1,...counts);
-  $('#months').innerHTML=MES.map((n,m)=>`<button role="tab" aria-selected="${m===cur}" class="${m===cur?'on':''}" data-m="${m}">${n.slice(0,3)}<i style="width:${counts[m]?Math.max(12,counts[m]/mx*100):0}%"></i></button>`).join('');
+  const counts=MES.map((_,m)=>monthItems(m).length);
+  $('#months').innerHTML=MES.map((n,m)=>`<button role="tab" aria-selected="${m===cur}" class="${m===cur?'on':''}" data-m="${m}" title="${counts[m]} ${counts[m]===1?'item':'itens'}">${n.slice(0,3)}</button>`).join('');
 }
 
 function renderCal(){
