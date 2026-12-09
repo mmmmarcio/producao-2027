@@ -4,130 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produção 2027</title>
-<meta name="claude:search" content="Calendário mensal interativo de 2027 para registrar a produção diária de trabalho. Clique em um dia para adicionar tarefas, categoria e status, e veja totais do mês e do ano. Visual de agenda de mesa com grade mensal e um painel lateral do dia; funciona como diário de produtividade, log de trabalho ou planner.">
+<meta name="claude:search" content="Calendário mensal interativo de 2027 para registrar a produção diária de trabalho. Clique em um dia para adicionar tarefas, categoria e status, e veja totais do mês e do ano. Visual escuro de vidro fosco, com transparências, linhas finas e luzes coloridas desfocadas ao fundo; funciona como diário de produtividade, log de trabalho ou planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calma, de trabalho, precisa como um livro-razão.
-   IDEA: a agenda de mesa anual — uma folha por mês, com o dia aberto ao lado.
-   PICTURE: a própria grade do mês, cada dia tingido pela quantidade produzida.
-   COLOUR and TYPE: branco, tinta #14161a, teal profundo #0b5d63; Libre Caslon nos títulos, Inter no texto.
-   LAYOUT: título e números do mês no topo, grade grande à esquerda, folha do dia à direita; empilha no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#5d646b,#93a3a5);--rule:light-dark(#dfe3e6,#243236);--soft:light-dark(#f4f7f7,#132024);--t:light-dark(#0b5d63,#5fc3c9);--on:light-dark(#fff,#0d1416);--red:light-dark(#a33a2a,#ef8f7f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: minimalista, silenciosa, noturna; quase só linhas finas e luz.
+   IDEA: um painel de vidro fosco flutuando sobre feixes de luz desfocados.
+   PICTURE: a grade do mês em blocos de vidro, cada dia com traços coloridos por categoria.
+   COLOUR and TYPE: noite #07090f, vidro branco 6%, linhas brancas 12%, azul #2f8cff; Inter 300–500.
+   LAYOUT: saudação e números no topo, painel de vidro com grade à esquerda e o dia à direita; empilha no celular. */
+:root{color-scheme:dark;--bg:#07090f;--ink:#f2f5fb;--mut:rgba(226,232,245,.58);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--t:#2f8cff;--t2:#6cb4ff;--red:#ff6b7a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
-h2{font-size:26px;line-height:1.1;margin:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:300 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 80% 110%,#0f2a52 0,transparent 60%),radial-gradient(90% 70% at 0% 0%,#151a2c 0,transparent 60%),var(--bg)}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;mix-blend-mode:screen;animation:drift 28s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:70vw;height:14vw;left:-10vw;top:14vh;background:linear-gradient(90deg,transparent,#2f6bff,#8b5cff,transparent);transform:rotate(-18deg)}
+.bg i:nth-child(2){width:60vw;height:10vw;right:-12vw;top:48vh;background:linear-gradient(90deg,transparent,#ff6a3d,#ff3d8b,transparent);transform:rotate(24deg);animation-duration:34s;opacity:.38}
+.bg i:nth-child(3){width:80vw;height:12vw;left:10vw;bottom:-2vh;background:linear-gradient(90deg,transparent,#1fb6ff,#2f6bff,transparent);transform:rotate(-8deg);animation-duration:40s}
+.bg i:nth-child(4){width:30vw;height:30vw;right:8vw;top:-10vw;background:radial-gradient(#5a4bff,transparent 65%);opacity:.35}
+@keyframes drift{to{translate:4vw 3vh;rotate:6deg}}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(4vw,14px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;font-weight:500;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:0;font-weight:400;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--t);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px)}
-header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:16px}
-.stats{display:flex;flex-wrap:wrap;gap:6px 28px}
-.stat b{display:block;font:400 28px/1 "Libre Caslon Text",serif;color:var(--t)}
-.stat span{font-size:13px;color:var(--mut)}
-#status{font-size:13px;color:var(--mut);margin-top:6px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px}
-.months{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
-.months button{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;padding:6px 10px;min-height:40px;font-size:14px;position:relative}
-.months button.on{background:var(--t);color:var(--on);border-color:var(--t)}
-.months button i{display:block;height:3px;border-radius:2px;background:var(--t);margin-top:3px;opacity:.6}
-.months button.on i{background:var(--on)}
-.search{flex:1 1 220px;max-width:320px;border:1px solid var(--rule);border-radius:6px;padding:9px 12px;font-size:16px;background:var(--bg)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
-.mhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.mhead h2{flex:1}
-.nav{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:none;font-size:20px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.dow{font-size:12px;color:var(--mut);padding:6px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--soft)}
-.day{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg);text-align:left;padding:6px 8px;min-height:104px;display:flex;flex-direction:column;gap:3px;transition:background .15s}
-.day.empty{background:var(--soft);cursor:default}
-.day .n{font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.day .n small{font-weight:500;font-size:12px;color:var(--t)}
-.day .it{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+:focus-visible{outline:1px solid var(--t2);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px -30px rgba(0,0,0,.6)}
+header{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+#status{font-size:14px;color:var(--mut);margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{padding:10px 16px;border-radius:14px;min-width:104px}
+.stat b{display:block;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--mut)}
+.shell{border-radius:28px;padding:clamp(14px,2.4vw,28px)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.months{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.months button{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 13px;min-height:38px;font-size:13px;color:var(--mut);position:relative;transition:.2s}
+.months button:hover{border-color:var(--line2);color:var(--ink)}
+.months button.on{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 6px 24px -6px rgba(47,140,255,.7)}
+.months button i{position:absolute;left:50%;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--t2);translate:-50% 0}
+.months button.on i{background:#fff}
+.search{flex:1 1 220px;max-width:300px;border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:16px;background:rgba(255,255,255,.04);outline:0}
+.search:focus{border-color:var(--line2)}
+.search::placeholder,input::placeholder,textarea::placeholder{color:rgba(226,232,245,.38)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.mhead{display:flex;align-items:center;gap:10px;margin:4px 4px 14px}
+.mhead h2{flex:1;font-size:26px}
+.nav{width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;background:transparent;font-size:18px;line-height:1;transition:.2s}
+.nav:hover{background:var(--glass2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dow{font-size:13px;color:var(--mut);padding:0 6px 2px}
+.day{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));text-align:left;padding:10px 10px 9px;min-height:112px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
+.day:hover{border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04))}
+.day.empty{background:transparent;border-color:rgba(255,255,255,.05);cursor:default}
+.day .n{font-size:22px;font-weight:300;display:flex;justify-content:space-between;align-items:start;line-height:1.1;margin-bottom:auto}
+.day .n small{font-size:11px;font-weight:500;color:var(--t2);border:1px solid rgba(108,180,255,.35);border-radius:99px;padding:1px 7px;margin-top:3px}
+.day .it{font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(226,232,245,.78);padding-left:7px;border-left:2px solid var(--c,var(--t2))}
+.day .it.ok{color:var(--mut);text-decoration:line-through}
 .day.we .n{color:var(--mut)}
-.day.l1{background:color-mix(in srgb,var(--t) 9%,var(--bg))}
-.day.l2{background:color-mix(in srgb,var(--t) 18%,var(--bg))}
-.day.l3{background:color-mix(in srgb,var(--t) 30%,var(--bg))}
-.day.sel{box-shadow:inset 0 0 0 2px var(--t)}
-.day.today .n span{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 5px}
-.legend{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--rule);vertical-align:-2px;margin-right:4px}
-aside{border:1px solid var(--rule);border-radius:10px;padding:18px;background:var(--bg)}
-@media(min-width:901px){aside{position:sticky;top:16px}}
-aside .sub{color:var(--mut);font-size:14px;margin:2px 0 14px}
-.items{list-style:none;margin:0 0 14px;padding:0}
-.items li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule)}
-.items li:first-child{border-top:1px solid var(--rule)}
-.items input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--t)}
-.items .tt{cursor:pointer;overflow-wrap:anywhere}
+.day.l2{border-color:rgba(108,180,255,.28)}
+.day.l3{border-color:rgba(108,180,255,.45);background:linear-gradient(180deg,rgba(47,140,255,.16),rgba(255,255,255,.03))}
+.day.sel{background:linear-gradient(180deg,#2f8cff 0,rgba(47,140,255,.35) 70%,rgba(47,140,255,.15));border-color:rgba(140,195,255,.7);box-shadow:0 12px 36px -12px rgba(47,140,255,.8)}
+.day.sel .n small{color:#fff;border-color:rgba(255,255,255,.55)}
+.day.sel .it{color:#fff}
+.day.today:not(.sel){border:1px dashed var(--t2);background:linear-gradient(180deg,rgba(47,140,255,.22),rgba(47,140,255,.06))}
+.legend{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--mut);margin:16px 4px 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:4px;vertical-align:-1px;margin-right:6px;border:1px solid var(--line2)}
+aside{border-radius:22px;padding:22px;background:rgba(14,18,30,.55)}
+@media(min-width:961px){aside{position:sticky;top:20px}}
+aside .sub{color:var(--mut);font-size:14px;margin:4px 0 16px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.items{list-style:none;margin:0 0 16px;padding:0}
+.items li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.items input[type=checkbox]{appearance:none;width:20px;height:20px;margin:2px 0 0;border:1px solid var(--line2);border-radius:6px;display:grid;place-content:center;cursor:pointer}
+.items input[type=checkbox]:checked{background:var(--t);border-color:var(--t)}
+.items input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:1.5px solid #fff;border-top:0;border-right:0;rotate:-45deg;margin-top:-2px}
+.items .tt{cursor:pointer;overflow-wrap:anywhere;font-weight:400}
 .items .done .tt{text-decoration:line-through;color:var(--mut)}
-.items .meta{font-size:12px;color:var(--mut)}
-.chip{display:inline-block;background:var(--soft);border:1px solid var(--rule);border-radius:99px;padding:0 8px;margin-right:6px;color:var(--ink)}
-.x{border:0;background:none;color:var(--mut);width:36px;height:36px;border-radius:6px;font-size:18px}
-.x:hover{color:var(--red);background:var(--soft)}
-.emptymsg{color:var(--mut);font-size:14px;padding:14px;background:var(--soft);border-radius:8px;margin-bottom:14px}
-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-form .full{grid-column:1/-1}
-label{font-size:13px;color:var(--mut);display:grid;gap:3px}
-input[type=text],input[type=number],select,textarea{border:1px solid var(--rule);border-radius:6px;padding:9px 10px;font-size:16px;background:var(--bg);width:100%}
-textarea{min-height:76px;resize:vertical}
-.btn{min-height:44px;border-radius:6px;border:1px solid var(--t);background:var(--t);color:var(--on);font-weight:600;padding:0 16px}
-.btn.ghost{background:none;color:var(--t)}
+.items .meta{font-size:12px;color:var(--mut);margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:0 9px;color:var(--ink)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--t2))}
+.x{border:0;background:none;color:var(--mut);width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:300}
+.x:hover{color:var(--red);background:var(--glass2)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+input[type=text],textarea{border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;font-weight:300;background:rgba(255,255,255,.04);width:100%;outline:0;transition:border-color .2s}
+input[type=text]:focus,textarea:focus{border-color:var(--line2);background:rgba(255,255,255,.07)}
+textarea{min-height:84px;resize:vertical}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--t);background:var(--t);color:#fff;font-weight:500;padding:0 22px;transition:.2s;box-shadow:0 8px 28px -10px rgba(47,140,255,.8)}
+.btn:hover{background:#4a9bff}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--glass2)}
+.btn:disabled{opacity:.4;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .btn{flex:1}
-#results{margin:0 0 18px;border:1px solid var(--rule);border-radius:10px;padding:6px 16px}
-#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 0;min-height:44px}
+#results{margin:0 0 18px;border-radius:18px;padding:6px 18px}
+#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;min-height:44px;font-weight:300}
 #results button:last-child{border-bottom:0}
 #results small{color:var(--mut)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:5}
-.toast button{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:600;min-height:32px}
-.hint{font-size:12px;color:var(--mut);margin-top:12px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.day{min-height:58px;padding:4px 5px}.day .it{display:none}.dow{padding:4px;font-size:11px}.day .n{flex-direction:column;align-items:flex-start}.stat b{font-size:22px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#results p{color:var(--mut);margin:10px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 18px;border-radius:99px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:5;background:rgba(20,26,42,.75)}
+.toast button{background:none;border:0;color:var(--t2);font-weight:500;min-height:32px}
+.hint{font-size:12px;color:var(--mut);margin-top:16px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cal{gap:4px}.day{min-height:56px;padding:6px;border-radius:10px}.day .it{display:none}.day .n{font-size:16px;flex-direction:column;gap:4px}.day .n small{padding:0 5px;margin:0}.dow{font-size:11px;padding:0 2px}.stats{width:100%}.stat{min-width:0;flex:1 1 40%;padding:8px 12px}.stat b{font-size:19px}.shell{border-radius:20px}aside{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
 <header>
   <div><h1>Produção 2027</h1><div id="status">Carregando seus registros…</div></div>
   <div class="stats" id="stats"></div>
 </header>
+<main class="shell glass">
 <div class="bar">
   <div class="months" id="months" role="tablist" aria-label="Meses"></div>
   <input class="search" id="q" type="search" placeholder="Buscar no ano…" aria-label="Buscar produções no ano">
 </div>
-<div id="results" hidden></div>
+<div id="results" class="glass" hidden></div>
 <div class="grid">
   <section>
     <div class="mhead">
-      <button class="nav" id="prev" aria-label="Mês anterior">‹</button>
       <h2 id="mtitle"></h2>
+      <button class="nav" id="prev" aria-label="Mês anterior">‹</button>
       <button class="nav" id="next" aria-label="Próximo mês">›</button>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><span><i style="background:color-mix(in srgb,var(--t) 9%,var(--bg))"></i>1–2 itens</span><span><i style="background:color-mix(in srgb,var(--t) 18%,var(--bg))"></i>3–4</span><span><i style="background:color-mix(in srgb,var(--t) 30%,var(--bg))"></i>5 ou mais</span><button class="btn ghost" id="csv" style="margin-left:auto;min-height:36px">Copiar mês (CSV)</button></div>
+    <div class="legend"><span><i style="background:rgba(255,255,255,.06)"></i>1–2 itens</span><span><i style="border-color:rgba(108,180,255,.45)"></i>3–4</span><span><i style="background:rgba(47,140,255,.3);border-color:rgba(108,180,255,.6)"></i>5 ou mais</span><button class="btn ghost" id="csv" style="margin-left:auto;min-height:36px;font-size:13px">Copiar mês (CSV)</button></div>
   </section>
-  <aside id="panel" aria-live="polite">
+  <aside id="panel" class="glass" aria-live="polite">
     <h2 id="dtitle">Escolha um dia</h2>
     <div class="sub" id="dsub">Clique em qualquer dia do calendário para registrar o que você produziu.</div>
     <ul class="items" id="items"></ul>
     <form id="form" hidden>
-      <label class="full">O que você produziu<input type="text" id="ft" required maxlength="200" placeholder="Ex.: Relatório de vendas"></label>
-      <label class="full">Categoria<input type="text" id="fc" list="cats" maxlength="40" placeholder="Ex.: Projeto"></label>
+      <label>O que você produziu<input type="text" id="ft" required maxlength="200" placeholder="Ex.: Relatório de vendas"></label>
+      <label>Categoria<input type="text" id="fc" list="cats" maxlength="40" placeholder="Ex.: Projeto"></label>
       <datalist id="cats"></datalist>
-      <div class="row full"><button class="btn" id="fsub" type="submit">Adicionar</button><button class="btn ghost" id="fcancel" type="button" hidden>Cancelar</button></div>
-      <label class="full" style="margin-top:8px">Anotações do dia<textarea id="note" maxlength="2000" placeholder="Observações, reuniões, pendências…"></textarea></label>
+      <div class="row"><button class="btn" id="fsub" type="submit">Adicionar</button><button class="btn ghost" id="fcancel" type="button" hidden>Cancelar</button></div>
+      <label style="margin-top:6px">Anotações do dia<textarea id="note" maxlength="2000" placeholder="Observações, reuniões, pendências…"></textarea></label>
     </form>
     <div class="hint">Dica: clique no texto de um item para editá-lo. Use ← → para trocar de mês.</div>
   </aside>
 </div>
+</main>
 </div>
-<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Desfazer</button></div>
+<div class="toast glass" id="toast" hidden><span id="tmsg"></span><button id="undo">Desfazer</button></div>
 <script>
 {
 const Y=2027;
@@ -139,6 +163,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const key=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const PAL=['#6cb4ff','#f5b83d','#ff6b7a','#4fd6a5','#b794ff','#ff9a5c','#5fe0f0'];
+const col=c=>{if(!c)return PAL[0];let h=0;for(const ch of c.toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 const now=new Date();
 let cur=now.getFullYear()===Y?now.getMonth():0, sel=null, editId=null, days={}, store=null, loaded=false, undoFn=null, tt=null;
 const inflight=new Set(), dirty=new Set();
@@ -164,7 +190,7 @@ function renderStats(){
   const its=monthItems(cur),dset=new Set(its.map(x=>x[0]));
   let yi=0;for(const k in days)yi+=days[k].items.length;
   const ok=its.filter(x=>x[1].ok).length;
-  $('#stats').innerHTML=[[its.length,'itens em '+MES[cur].toLowerCase()],[dset.size,'dias produtivos'],[its.length?Math.round(ok/its.length*100)+'%':'—','concluídos'],[yi,'itens no ano']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#stats').innerHTML=[[its.length,'itens em '+MES[cur].toLowerCase()],[dset.size,'dias produtivos'],[its.length?Math.round(ok/its.length*100)+'%':'—','concluídos'],[yi,'itens no ano']].map(([b,s])=>`<div class="stat glass"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
 
 function renderMonths(){
@@ -181,7 +207,7 @@ function renderCal(){
   for(let d=1;d<=n;d++){
     const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7;
     const lv=c>=5?'l3':c>=3?'l2':c>=1?'l1':'';
-    h+=`<button class="day ${lv} ${wd%6===0?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,3).map(i=>`<span class="it">${i.ok?'✓ ':''}${esc(i.t)}</span>`).join(''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
+    h+=`<button class="day ${lv} ${wd%6===0?'we':''} ${k===sel?'sel':''} ${k===tk?'today':''}" data-k="${k}" aria-label="${d} de ${MES[cur]}, ${c} itens"><span class="n"><span>${d}</span>${c?`<small>${c}</small>`:''}</span>${o?o.items.slice(0,3).map(i=>`<span class="it${i.ok?' ok':''}" style="--c:${col(i.c)}">${esc(i.t)}</span>`).join(''):''}${o&&o.note.trim()&&!c?'<span class="it">Anotação</span>':''}</button>`;
   }
   const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
   $('#cal').innerHTML=h;
@@ -194,7 +220,7 @@ function renderPanel(){
   $('#dtitle').textContent=`${DOWL[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()].toLowerCase()}`;
   const its=o?o.items:[];
   $('#dsub').textContent=its.length?`${its.length} ${its.length>1?'itens':'item'} · ${its.filter(i=>i.ok).length} concluído(s)`:'Nada registrado ainda neste dia.';
-  $('#items').innerHTML=its.length?its.map(i=>`<li class="${i.ok?'done':''}" data-id="${esc(i.id)}"><input type="checkbox" ${i.ok?'checked':''} aria-label="Concluído"><div><div class="tt" tabindex="0">${esc(i.t)}</div><div class="meta">${i.c?`<span class="chip">${esc(i.c)}</span>`:''}</div></div><button class="x" aria-label="Remover">×</button></li>`).join(''):'';
+  $('#items').innerHTML=its.length?its.map(i=>`<li class="${i.ok?'done':''}" data-id="${esc(i.id)}"><input type="checkbox" ${i.ok?'checked':''} aria-label="Concluído"><div><div class="tt" tabindex="0">${esc(i.t)}</div><div class="meta">${i.c?`<span class="chip" style="--c:${col(i.c)}">${esc(i.c)}</span>`:''}</div></div><button class="x" aria-label="Remover">×</button></li>`).join(''):'';
   f.hidden=false;
   for(const el of f.querySelectorAll('input,textarea,button'))el.disabled=!loaded;
   if(document.activeElement!==$('#note'))$('#note').value=o?o.note:'';
