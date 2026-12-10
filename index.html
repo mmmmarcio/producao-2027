@@ -63,7 +63,6 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 .day.we{color:rgba(240,235,225,.45)}
 .day small{position:absolute;top:4px;right:4px;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--terra);color:var(--areia);font-size:10px;font-weight:600;line-height:17px;text-align:center}
 .day.hol{background:rgba(255,255,255,.14);color:var(--areia);font-weight:500}
-.day.hol.fac{background:transparent;border:1px dashed rgba(255,255,255,.55)}
 .day.today:not(.sel){border-color:var(--areia)}
 .day.sel{background:var(--mc);color:var(--mt);font-weight:500;border-color:transparent;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .cats{display:grid;gap:3px;margin-top:6px;width:100%}
@@ -172,7 +171,7 @@ textarea{min-height:84px;resize:vertical}
   <section class="agenda-wrap" aria-label="Agenda do mês">
     <div class="ahead" id="ahead">Agenda do mês</div>
     <ul class="agenda" id="agenda"></ul>
-    <div class="legend"><span><i style="background:var(--mc)"></i>Dia selecionado</span><span><i style="background:rgba(255,255,255,.25)"></i>Feriado</span><span><i style="border:1px dashed rgba(255,255,255,.6)"></i>Ponto facultativo</span><span><i style="background:var(--terra);border-radius:99px"></i>Nº de produções</span></div>
+    <div class="legend"><span><i style="background:var(--mc)"></i>Dia selecionado</span><span><i style="background:rgba(255,255,255,.25)"></i>Feriado ou ponto facultativo</span><span><i style="background:var(--terra);border-radius:99px"></i>Nº de produções</span></div>
     <div id="status">Carregando seus registros…</div>
   </section>
 </div>
