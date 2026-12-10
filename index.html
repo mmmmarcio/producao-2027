@@ -283,7 +283,7 @@ function renderCal(){
   for(let d=1;d<=n;d++){
     const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7,hd=HOL[k],cats=o?dayCats(o):[];
     const has=fcat&&cats.some(x=>x.toLowerCase()===fcat);
-    h+=`<button class="day ${wd>=5?'we':''} ${hd?'hol'+(hd[1]===FAC?' fac':''):''} ${k===sel?'sel':''} ${k===tk?'today':''} ${fcat?(has?'match':'dim'):''}" data-k="${k}" title="${hd?esc(hd[0]):''}" aria-label="${d} de ${MES[cur]}${hd?', '+hd[1]+': '+hd[0]:''}, ${c} ${c===1?'produção':'produções'}${cats.length?': '+esc(cats.join(', ')):''}">${d}${c?`<small>${c}</small>`:''}${cats.length||hd?`<span class="cats">${hd?`<span class="ct hl"><span>${hd[1]===FAC?'Ponto Facultativo':'Feriado'}</span></span>`:''}${cats.slice(0,3).map(x=>`<span class="ct"><span>${esc(x)}</span></span>`).join('')}${cats.length>3?`<span class="ct more"><span>+${cats.length-3}</span></span>`:''}</span>`:''}</button>`;
+    h+=`<button class="day ${wd>=5?'we':''} ${hd?'hol'+(hd[1]===FAC?' fac':''):''} ${k===sel?'sel':''} ${k===tk?'today':''} ${fcat?(has?'match':'dim'):''}" data-k="${k}" title="${hd?esc(hd[0]):''}" aria-label="${d} de ${MES[cur]}${hd?', '+hd[1]+': '+hd[0]:''}, ${c} ${c===1?'produção':'produções'}${cats.length?': '+esc(cats.join(', ')):''}">${d}${c?`<small>${c}</small>`:''}${cats.length||hd?`<span class="cats">${hd?`<span class="ct hl"><span>${hd[1]===FAC?'Ponto Facultativo':esc(hd[0])}</span></span>`:''}${cats.slice(0,3).map(x=>`<span class="ct"><span>${esc(x)}</span></span>`).join('')}${cats.length>3?`<span class="ct more"><span>+${cats.length-3}</span></span>`:''}</span>`:''}</button>`;
   }
   const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
   $('#cal').innerHTML=h;
