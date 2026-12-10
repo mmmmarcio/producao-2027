@@ -11,9 +11,10 @@
 /* VOICE: calma, noturna, minimalista; números finos e muito ar.
    IDEA: um cartão de vidro fosco flutuando diante de luzes desfocadas, como um widget de calendário.
    PICTURE: o mês em números finos, a faixa dos dias em areia, e abaixo a agenda do mês em linhas de vidro.
-   COLOUR and TYPE: noite #101820, luzes #354B60/#7394AC, areia #F0EBE1, terracota #B4552D, verde cerrado #3B4A3A, mostarda #C4A33A; Manrope 200–600.
+   COLOUR and TYPE: noite #101820, uma cor Pantone por mês nas luzes, no número do mês e no dia selecionado, areia #F0EBE1 nos textos, terracota #B4552D nos contadores; Manrope 200–600.
    LAYOUT: cartão do mês e agenda à esquerda, folha do dia à direita; no celular: cartão, dia, agenda. */
-:root{color-scheme:dark;--c0:#101820;--c1:#354B60;--c2:#7394AC;--terra:#B4552D;--verde:#3B4A3A;--sel:var(--verde);--areia:#F0EBE1;--mostarda:#C4A33A;--ink:var(--areia);--mut:rgba(240,235,225,.6);--line:rgba(240,235,225,.16);--line2:rgba(240,235,225,.3);--glass2:rgba(240,235,225,.08)}
+@property --mc{syntax:"<color>";inherits:true;initial-value:#F7CC01}
+:root{--mc:#F7CC01;--mt:#101820;transition:--mc 1.2s ease;color-scheme:dark;--c0:#101820;--c1:#354B60;--c2:#7394AC;--terra:#B4552D;--verde:#3B4A3A;--sel:var(--verde);--areia:#F0EBE1;--mostarda:#C4A33A;--ink:var(--areia);--mut:rgba(240,235,225,.6);--line:rgba(240,235,225,.16);--line2:rgba(240,235,225,.3);--glass2:rgba(240,235,225,.08)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--c0)}
@@ -23,21 +24,21 @@ button{cursor:pointer}
 :focus-visible{outline:1px solid var(--areia);outline-offset:2px}
 .bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:var(--c0)}
 .bg i{position:absolute;border-radius:50%;will-change:transform;animation:var(--a) ease-in-out infinite alternate}
-.b1{width:85vmax;height:85vmax;left:-38vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(115,148,172,.75),rgba(53,75,96,.55) 45%,transparent);filter:blur(30px);--a:d1 38s}
-.b2{width:24vmax;height:24vmax;left:48vw;top:6vh;background:radial-gradient(closest-side,rgba(240,235,225,.9),rgba(240,235,225,.55) 55%,transparent);filter:blur(14px);--a:d2 30s}
-.b3{width:70vmax;height:70vmax;right:-30vmax;bottom:-34vmax;background:radial-gradient(closest-side,rgba(180,85,45,.75),rgba(180,85,45,.3) 50%,transparent);filter:blur(40px);--a:d3 46s}
-.b4{width:55vmax;height:55vmax;left:-20vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(59,74,58,.95),transparent);filter:blur(30px);--a:d4 52s}
-@keyframes d1{to{transform:translate(10vw,8vh) scale(1.08)}}
-@keyframes d2{to{transform:translate(-12vw,10vh)}}
-@keyframes d3{to{transform:translate(-10vw,-12vh) scale(1.1)}}
-@keyframes d4{to{transform:translate(14vw,-6vh)}}
+.b1{width:115vmax;height:115vmax;left:-48vmax;top:-58vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 78%,transparent),color-mix(in srgb,var(--mc) 32%,transparent) 50%,transparent);filter:blur(30px);--a:d1 18s}
+.b2{width:34vmax;height:34vmax;left:44vw;top:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 95%,transparent),color-mix(in srgb,var(--mc) 55%,transparent) 55%,transparent);filter:blur(16px);--a:d2 14s}
+.b3{width:100vmax;height:100vmax;right:-42vmax;bottom:-50vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 70%,transparent),color-mix(in srgb,var(--mc) 25%,transparent) 50%,transparent);filter:blur(40px);--a:d3 22s}
+.b4{width:75vmax;height:75vmax;left:-28vmax;bottom:-42vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 40%,transparent),transparent);filter:blur(30px);--a:d4 26s}
+@keyframes d1{to{transform:translate(16vw,12vh) scale(1.12)}}
+@keyframes d2{to{transform:translate(-20vw,16vh) scale(.9)}}
+@keyframes d3{to{transform:translate(-16vw,-18vh) scale(1.15)}}
+@keyframes d4{to{transform:translate(20vw,-12vh)}}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(18px,3.5vw,44px) max(4vw,14px)}
 .glass{background:rgba(16,24,32,.3);border:1px solid var(--line2);backdrop-filter:blur(34px) saturate(130%);-webkit-backdrop-filter:blur(34px) saturate(130%)}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .months{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .months button{flex:none;border:1px solid transparent;background:transparent;border-radius:99px;padding:6px 12px;min-height:38px;font-size:13px;color:var(--mut);transition:.2s}
 .months button:hover{color:var(--ink);border-color:var(--line)}
-.months button.on{background:var(--sel);color:var(--areia);font-weight:500}
+.months button.on{background:var(--mc);color:var(--mt);font-weight:500}
 .search{flex:1 1 200px;max-width:280px;border:1px solid var(--line2);border-radius:99px;padding:9px 18px;font-size:16px;background:rgba(16,24,32,.25);outline:0;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .search::placeholder,input::placeholder,textarea::placeholder{color:rgba(240,235,225,.42)}
 #results{margin:0 0 18px;border-radius:22px;padding:6px 20px}
@@ -52,7 +53,7 @@ button{cursor:pointer}
 .nav:hover{border-color:var(--line2);color:var(--ink)}
 .mhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:clamp(14px,3vw,30px) 0 clamp(18px,3vw,30px)}
 h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-spacing:-.035em}
-.mnum{font-size:clamp(32px,4.4vw,44px);font-weight:200;color:var(--mostarda);line-height:1}
+.mnum{font-size:clamp(32px,4.4vw,44px);font-weight:200;color:var(--mc);line-height:1}
 .dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--areia);color:var(--c0);border-radius:14px;height:50px;align-items:center;text-align:center;font-size:15px;font-weight:600;margin-bottom:14px}
 .dows span:nth-child(n+6){opacity:.55}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -61,10 +62,10 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 .day.empty{cursor:default;pointer-events:none}
 .day.we{color:rgba(240,235,225,.45)}
 .day small{position:absolute;top:4px;right:4px;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--terra);color:var(--areia);font-size:10px;font-weight:600;line-height:17px;text-align:center}
-.day.hol{background:rgba(196,163,58,.2);color:var(--mostarda);font-weight:500}
-.day.hol.fac{background:transparent;border:1px dashed rgba(196,163,58,.8)}
+.day.hol{background:rgba(255,255,255,.14);color:var(--areia);font-weight:500}
+.day.hol.fac{background:transparent;border:1px dashed rgba(255,255,255,.55)}
 .day.today:not(.sel){border-color:var(--areia)}
-.day.sel{background:var(--sel);color:var(--areia);font-weight:500;border-color:transparent;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.day.sel{background:var(--mc);color:var(--mt);font-weight:500;border-color:transparent;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .cfoot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:clamp(16px,3vw,28px);font-size:13px;color:var(--mut)}
 .link{border:0;background:none;padding:6px 0;min-height:36px;color:var(--ink);font-size:13px}
 .link:hover{text-decoration:underline}
@@ -78,7 +79,7 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 .arow .ar{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .arow .ar i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--c2))}
 .arow.ok .at{text-decoration:line-through;color:var(--mut)}
-.arow.hol .ad,.arow.hol .at{color:var(--mostarda)}
+.arow.hol{background:rgba(255,255,255,.1)}
 .arow.cont{padding-top:10px;padding-bottom:10px}
 .agenda .none{color:var(--mut);font-size:14px;padding:14px 20px;border:1px dashed var(--line);border-radius:18px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin:14px 6px 0}
@@ -87,13 +88,13 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 aside{grid-area:panel;border-radius:30px;padding:24px}
 @media(min-width:961px){aside{position:sticky;top:20px}}
 aside h2{font-size:26px;line-height:1.15;margin:0;font-weight:300;letter-spacing:-.02em}
-.htag{display:inline-block;margin:10px 0 0;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--c0);background:var(--mostarda)}
+.htag{display:inline-block;margin:10px 0 0;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--areia);background:rgba(255,255,255,.16)}
 aside .sub{color:var(--mut);font-size:14px;margin:6px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .items{list-style:none;margin:0 0 16px;padding:0}
 .items li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
 .items input[type=checkbox]{appearance:none;width:20px;height:20px;margin:2px 0 0;border:1px solid var(--line2);border-radius:50%;display:grid;place-content:center;cursor:pointer}
-.items input[type=checkbox]:checked{background:var(--sel);border-color:var(--sel)}
-.items input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:1.5px solid var(--areia);border-top:0;border-right:0;rotate:-45deg;margin-top:-2px}
+.items input[type=checkbox]:checked{background:var(--mc);border-color:var(--mc)}
+.items input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:1.5px solid var(--mt);border-top:0;border-right:0;rotate:-45deg;margin-top:-2px}
 .items .tt{cursor:pointer;overflow-wrap:anywhere;font-weight:500}
 .items .done .tt{text-decoration:line-through;color:var(--mut);font-weight:400}
 .items .meta{font-size:12px;color:var(--mut);margin-top:3px}
@@ -130,7 +131,7 @@ textarea{min-height:84px;resize:vertical}
 <div id="results" class="glass" hidden></div>
 <div class="grid">
   <section class="card glass" aria-label="Calendário do mês">
-    <div class="eyebrow"><span>2027 / sua produção</span><span class="navs"><button class="nav" id="prev" aria-label="Mês anterior">‹</button><button class="nav" id="next" aria-label="Próximo mês">›</button></span></div>
+    <div class="eyebrow"><span>2027 / Márcio</span><span class="navs"><button class="nav" id="prev" aria-label="Mês anterior">‹</button><button class="nav" id="next" aria-label="Próximo mês">›</button></span></div>
     <div class="mhead"><h1 id="mtitle">Janeiro</h1><span class="mnum" id="mnum">01</span></div>
     <div class="dows" aria-hidden="true"><span title="Segunda">S</span><span title="Terça">T</span><span title="Quarta">Q</span><span title="Quinta">Q</span><span title="Sexta">S</span><span title="Sábado">S</span><span title="Domingo">D</span></div>
     <div class="cal" id="cal"></div>
@@ -153,7 +154,7 @@ textarea{min-height:84px;resize:vertical}
   <section class="agenda-wrap" aria-label="Agenda do mês">
     <div class="ahead" id="ahead">Agenda do mês</div>
     <ul class="agenda" id="agenda"></ul>
-    <div class="legend"><span><i style="background:var(--sel)"></i>Dia selecionado</span><span><i style="background:rgba(196,163,58,.35)"></i>Feriado</span><span><i style="border:1px dashed var(--mostarda)"></i>Ponto facultativo</span><span><i style="background:var(--terra);border-radius:99px"></i>Nº de produções</span></div>
+    <div class="legend"><span><i style="background:var(--mc)"></i>Dia selecionado</span><span><i style="background:rgba(255,255,255,.25)"></i>Feriado</span><span><i style="border:1px dashed rgba(255,255,255,.6)"></i>Ponto facultativo</span><span><i style="background:var(--terra);border-radius:99px"></i>Nº de produções</span></div>
     <div id="status">Carregando seus registros…</div>
   </section>
 </div>
@@ -171,6 +172,9 @@ const pad=n=>String(n).padStart(2,'0');
 const key=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 const PAL=['#B8D0DE','#E3C7A6','#D9A7AE','#A9CBB7','#C3B6DC','#8FB3CC','#D8C2D0'];
+// Uma cor Pantone por mês, de janeiro a dezembro
+const MC=['#F7CC01','#EA652C','#D43E47','#7A2D33','#F2A699','#FFAFBE','#E34F73','#854991','#3C57A4','#5FA992','#1A8A5C','#B7CA4A'];
+const lum=h=>{const v=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const FAC='Ponto facultativo';
 // Feriados e pontos facultativos de São Luís – MA em 2027 (Lei 662/1949, Lei 9.093/1995, leis estaduais e Lei Municipal 3.432/1996)
 const HOL={
@@ -249,6 +253,7 @@ function renderMonths(){
 function renderCal(){
   $('#mtitle').textContent=MES[cur];
   $('#mnum').textContent=pad(cur+1);
+  const mc=MC[cur],rs=document.documentElement.style;rs.setProperty('--mc',mc);rs.setProperty('--mt',lum(mc)>.18?'#101820':'#F0EBE1');
   const first=(new Date(Y,cur,1).getDay()+6)%7,n=new Date(Y,cur+1,0).getDate();
   const tk=now.getFullYear()===Y?key(now.getMonth(),now.getDate()):'';
   let h='';
