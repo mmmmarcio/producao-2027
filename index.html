@@ -57,7 +57,7 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 .dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--areia);color:var(--c0);border-radius:14px;height:50px;align-items:center;text-align:center;font-size:15px;font-weight:600;margin-bottom:14px}
 .dows span:nth-child(n+6){opacity:.55}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{position:relative;border:1px solid transparent;background:transparent;border-radius:16px;min-height:clamp(64px,8.6vw,96px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 8px 7px;font-size:clamp(16px,1.8vw,20px);font-weight:300;line-height:1.1;color:var(--ink);transition:background .2s,border-color .2s,opacity .3s}
+.day{position:relative;border:1px solid transparent;background:transparent;border-radius:16px;min-height:clamp(64px,8.6vw,96px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 6px 7px 8px;font-size:clamp(16px,1.8vw,20px);font-weight:300;line-height:1.1;color:var(--ink);transition:background .2s,border-color .2s,opacity .3s}
 .day:hover{background:var(--glass2)}
 .day.empty{cursor:default;pointer-events:none}
 .day.we{color:rgba(240,235,225,.45)}
@@ -67,10 +67,12 @@ h1{font-size:clamp(46px,8vw,84px);line-height:1;margin:0;font-weight:200;letter-
 .day.today:not(.sel){border-color:var(--areia)}
 .day.sel{background:var(--mc);color:var(--mt);font-weight:500;border-color:transparent;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .cats{display:grid;gap:3px;margin-top:6px;width:100%}
-.ct{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;font-weight:600;line-height:1.25;color:var(--areia)}
+.ct{display:flex;align-items:flex-start;gap:4px;font-size:10px;font-weight:600;line-height:1.25;color:var(--areia)}
 .ct::before{content:"";flex:none;width:6px;height:6px;margin-top:3.5px;border-radius:50%;background:var(--mc)}
-.ct span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}
+.ct span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}
+.ct.hl span{-webkit-line-clamp:3}
 .ct.more{color:var(--mut);font-weight:500}.ct.more::before{display:none}
+.ct.hl::before{background:var(--areia)}.day.sel .ct.hl::before{background:var(--mt)}
 .day.sel .ct{color:var(--mt)}.day.sel .ct::before{background:var(--mt)}
 .day.dim{opacity:.22}
 .day.match{border-color:var(--mc)}
@@ -281,7 +283,7 @@ function renderCal(){
   for(let d=1;d<=n;d++){
     const k=key(cur,d),o=days[k],c=o?o.items.length:0,wd=(first+d-1)%7,hd=HOL[k],cats=o?dayCats(o):[];
     const has=fcat&&cats.some(x=>x.toLowerCase()===fcat);
-    h+=`<button class="day ${wd>=5?'we':''} ${hd?'hol'+(hd[1]===FAC?' fac':''):''} ${k===sel?'sel':''} ${k===tk?'today':''} ${fcat?(has?'match':'dim'):''}" data-k="${k}" title="${hd?esc(hd[0]):''}" aria-label="${d} de ${MES[cur]}${hd?', '+hd[1]+': '+hd[0]:''}, ${c} ${c===1?'produção':'produções'}${cats.length?': '+esc(cats.join(', ')):''}">${d}${c?`<small>${c}</small>`:''}${cats.length?`<span class="cats">${cats.slice(0,3).map(x=>`<span class="ct"><span>${esc(x)}</span></span>`).join('')}${cats.length>3?`<span class="ct more"><span>+${cats.length-3}</span></span>`:''}</span>`:''}</button>`;
+    h+=`<button class="day ${wd>=5?'we':''} ${hd?'hol'+(hd[1]===FAC?' fac':''):''} ${k===sel?'sel':''} ${k===tk?'today':''} ${fcat?(has?'match':'dim'):''}" data-k="${k}" title="${hd?esc(hd[0]):''}" aria-label="${d} de ${MES[cur]}${hd?', '+hd[1]+': '+hd[0]:''}, ${c} ${c===1?'produção':'produções'}${cats.length?': '+esc(cats.join(', ')):''}">${d}${c?`<small>${c}</small>`:''}${cats.length||hd?`<span class="cats">${hd?`<span class="ct hl"><span>${hd[1]===FAC?'Ponto Facultativo':'Feriado'}</span></span>`:''}${cats.slice(0,3).map(x=>`<span class="ct"><span>${esc(x)}</span></span>`).join('')}${cats.length>3?`<span class="ct more"><span>+${cats.length-3}</span></span>`:''}</span>`:''}</button>`;
   }
   const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day empty"></div>';
   $('#cal').innerHTML=h;
